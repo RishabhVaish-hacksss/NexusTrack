@@ -1,38 +1,6 @@
 """
-Unit IV - Binary Search Tree (BadgeBST) & Custom HashSet (CustomHashSet).
-
-1. `BadgeBST`:
-   Stores Mastery Score rank tiers in a Binary Search Tree:
-   (0: Bronze Rookie, 400: Silver Striker, 900: Gold Tactician,
-    1600: Diamond Vanguard, 2600: Ascendant Master, 4000: Nexus Legend).
-   Supports `insert`, `is_valid_bst`, `inorder_traversal`, and `find_rank_and_next`.
-
-2. `CustomHashSet`:
-   Bucket-based HashSet using polynomial rolling hash and separate chaining
-   (NO built-in Python `set` or `dict`) to store unique unlocked Achievement Badges.
-
-Complexity Summary:
-    BadgeBST (n = tier nodes, h = height):
-        insert():
-            Time:  Omega(log n), Theta(log n) balanced, O(h) = O(n) skewed
-            Space: O(h) recursion stack
-        is_valid_bst():
-            Time:  Omega(n), Theta(n), O(n)
-            Space: O(h)
-        inorder_traversal():
-            Time:  Omega(n), Theta(n), O(n)
-            Space: O(n)
-        find_rank_and_next(score):
-            Time:  Omega(1), Theta(log n), O(h)
-            Space: O(1) iterative
-
-    CustomHashSet (n = items, m = capacity, alpha = n/m):
-        add() / contains() / remove():
-            Time:  Omega(1), Theta(1 + alpha) amortized, O(n)
-            Space: O(1) amortized, O(m_new + n) on rehash
-        to_list():
-            Time:  Omega(m + n), Theta(m + n), O(m + n)
-            Space: O(n)
+Binary Search Tree (`BadgeBST`) for Mastery Score rank tier lookup and
+separate-chaining `CustomHashSet` for deduplicating unlocked achievement badges.
 """
 
 import math
@@ -183,9 +151,7 @@ class SetNode:
 
 
 class CustomHashSet:
-    """
-    Pure Python HashSet (NO built-in `set` or `dict`) storing unique achievement badges.
-    """
+    """Separate-chaining hash set storing unique achievement badges."""
 
     _LOAD_FACTOR_THRESHOLD = 0.75
     _HASH_BASE = 131

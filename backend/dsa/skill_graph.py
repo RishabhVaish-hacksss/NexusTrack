@@ -1,28 +1,6 @@
 """
-Unit VI - Weighted Adjacency List Graph & Traversals (BFS / DFS) for Skill Analytics.
-
-Connects Game/Mode nodes (`Chess_Rapid`, `Chess_Blitz`, `Chess_Bullet`,
-`Lichess_Tactics`, `Lichess_Rapid`, `Lichess_Blitz`, `Lichess_Bullet`,
-`Dota2_MOBA`) to 5 Core Gamer Skills:
-    1. Strategic Foresight
-    2. Decision Speed
-    3. Tactical Precision
-    4. Focus & Endurance
-    5. Adaptability
-
-Uses our custom `CustomHashMap`, `SyncQueue`, `CustomHashSet`, and linked-list
-`EdgeNode` adjacency lists (ZERO built-in `dict` or `set` inside graph logic).
-
-Complexity Summary (V = vertices, E = edges):
-    add_edge(u, v, weight):
-        Time:  Omega(1), Theta(1) amortized, O(V) worst-case hash collision
-        Space: Omega(1), Theta(1), O(1)
-    bfs_propagate(mode_stats_map):
-        Time:  Omega(V + E), Theta(V + E), O(V + E)
-        Space: Omega(V), Theta(V), O(V)
-    dfs_traverse(start_node):
-        Time:  Omega(V + E), Theta(V + E), O(V + E)
-        Space: Omega(V), Theta(V), O(V)
+Weighted directed adjacency-list graph (`SkillGraph`) mapping game/mode vertices
+to 5 Core Gamer Skills and propagating mastery scores via BFS and DFS traversals.
 """
 
 import math
@@ -251,7 +229,7 @@ class SkillGraph:
         Produce 3 personalized, data-backed insights explaining why the player
         achieved their strongest and growth-opportunity skill scores.
         """
-        # Find top 2 skills and lowest skill via linear pass (no built-in sort)
+        # Identify top 2 skills and lowest skill via single linear pass
         top_skill = CORE_SKILLS[0]
         top_score = -1
         second_skill = CORE_SKILLS[1]

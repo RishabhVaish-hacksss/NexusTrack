@@ -6,20 +6,27 @@ cd /d "%~dp0backend"
 set "PY_EXE="
 set "PY_FLAG="
 
-if exist "C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe" (
-    set "PY_EXE=C:\Users\ASUS\AppData\Local\Programs\Python\Python313\python.exe"
-) else if exist "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" (
+if exist "%LOCALAPPDATA%\Programs\Python\Python313\python.exe" (
     set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python313\python.exe"
+) else if exist "%LOCALAPPDATA%\Programs\Python\Python312\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python312\python.exe"
+) else if exist "%LOCALAPPDATA%\Programs\Python\Python311\python.exe" (
+    set "PY_EXE=%LOCALAPPDATA%\Programs\Python\Python311\python.exe"
 ) else (
     py -3 --version >nul 2>&1
     if not errorlevel 1 (
         set "PY_EXE=py"
         set "PY_FLAG=-3"
+    ) else (
+        python -c "import sys" >nul 2>&1
+        if not errorlevel 1 (
+            set "PY_EXE=python"
+        )
     )
 )
 
 if "%PY_EXE%"=="" (
-    echo [NexusTrack] ERROR: Python 3.13 not found. Please install Python 3.13.
+    echo [NexusTrack] ERROR: Python 3.11+ not found. Please install Python from python.org.
     pause
     exit /b 1
 )

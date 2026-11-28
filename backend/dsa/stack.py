@@ -1,31 +1,6 @@
 """
-Unit I - Stack (LIFO) Implementation for Recent Played Matches.
-
-Uses a custom singly-linked node chain (`StackNode`) to store cross-game match
-records with the most recent match at the top of the stack.
-
-Complexity Summary (n = number of elements in stack):
-    push(item):
-        Time:  Omega(1), Theta(1), O(1)
-        Space: Omega(1), Theta(1), O(1)
-    pop():
-        Time:  Omega(1), Theta(1), O(1)
-        Space: Omega(1), Theta(1), O(1)
-    peek():
-        Time:  Omega(1), Theta(1), O(1)
-        Space: Omega(1), Theta(1), O(1)
-    is_empty() / size():
-        Time:  Omega(1), Theta(1), O(1)
-        Space: Omega(1), Theta(1), O(1)
-    to_list():
-        Time:  Omega(n), Theta(n), O(n)
-        Space: Omega(n), Theta(n), O(n)
-    delete_middle():
-        Time:  Omega(n), Theta(n), O(n)
-        Space: Omega(n), Theta(n), O(n) (recursion call stack)
-    sort_stack():
-        Time:  Omega(n), Theta(n^2), O(n^2)
-        Space: Omega(n), Theta(n), O(n) (recursion call stack)
+Node-based LIFO Stack (`MatchStack`) for storing recent cross-game matches
+with the most recent match on top.
 """
 
 from typing import Any, Callable, Optional
@@ -53,34 +28,21 @@ class MatchStack:
         self._count: int = 0
 
     def is_empty(self) -> bool:
-        """
-        Check whether the stack has zero elements.
-        Time: Omega(1), Theta(1), O(1) | Space: O(1)
-        """
+        """Check whether the stack has zero elements."""
         return self._top is None
 
     def size(self) -> int:
-        """
-        Return the current number of items in the stack.
-        Time: Omega(1), Theta(1), O(1) | Space: O(1)
-        """
+        """Return the current number of items in the stack."""
         return self._count
 
     def push(self, item: Any) -> None:
-        """
-        Push a match record onto the top of the stack.
-        Time: Omega(1), Theta(1), O(1) | Space: O(1)
-        """
+        """Push a match record onto the top of the stack."""
         new_node = StackNode(item, self._top)
         self._top = new_node
         self._count += 1
 
     def pop(self) -> Any:
-        """
-        Remove and return the top match record from the stack.
-        Raises IndexError if empty.
-        Time: Omega(1), Theta(1), O(1) | Space: O(1)
-        """
+        """Remove and return the top match record from the stack."""
         if self.is_empty():
             raise IndexError("Cannot pop from an empty MatchStack.")
         node = self._top
@@ -90,21 +52,14 @@ class MatchStack:
         return node.data
 
     def peek(self) -> Any:
-        """
-        Return the top match record without removing it.
-        Raises IndexError if empty.
-        Time: Omega(1), Theta(1), O(1) | Space: O(1)
-        """
+        """Return the top match record without removing it."""
         if self.is_empty():
             raise IndexError("Cannot peek into an empty MatchStack.")
         assert self._top is not None
         return self._top.data
 
     def to_list(self) -> list[Any]:
-        """
-        Return all items from top (most recent) to bottom without mutating the stack.
-        Time: Omega(n), Theta(n), O(n) | Space: O(n)
-        """
+        """Return all items from top (most recent) to bottom without mutating the stack."""
         result: list[Any] = []
         current = self._top
         while current is not None:
@@ -113,10 +68,7 @@ class MatchStack:
         return result
 
     def delete_middle(self) -> Optional[Any]:
-        """
-        Recursively delete and return the middle element of the stack.
-        Time: Omega(n), Theta(n), O(n) | Space: O(n)
-        """
+        """Recursively delete and return the middle element of the stack."""
         if self._count == 0:
             return None
         mid_index = self._count // 2
@@ -131,14 +83,7 @@ class MatchStack:
         return removed
 
     def sort_stack(self, key_fn: Optional[Callable[[Any], Any]] = None) -> None:
-        """
-        Recursively sort the stack so the element with the LARGEST key is on top.
-        Used to order cross-game matches chronologically (newest match on top)
-        without using Python's built-in `.sort()` or `sorted()`.
-
-        Time: Omega(n) if already sorted, Theta(n^2), O(n^2)
-        Space: O(n) due to recursion frames.
-        """
+        """Recursively order the stack so the element with the largest key sits on top."""
         if self._count <= 1:
             return
         extractor = key_fn if key_fn is not None else (lambda x: x)

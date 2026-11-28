@@ -1,81 +1,100 @@
 # NexusTrack
 
-**Cross-Game Mastery, Skill Analytics, and Global Anonymous Leaderboard** — a lightweight Chrome Extension (Manifest V3) backed by Python FastAPI, 100% live keyless public gaming APIs, and pure custom Data Structures built from scratch (CSM228 syllabus).
+**NexusTrack** is a lightweight cross-game mastery tracker, skill analytics engine, and global anonymous leaderboard packaged as a Chrome Extension (Manifest V3) backed by a Python FastAPI service. It aggregates live player statistics from Chess.com, Lichess, and Dota 2 using keyless public APIs—zero external JS CDNs, zero API keys required.
 
 ---
 
-## Architecture Overview
+## Key Features
 
-- **Frontend (`extension/`)**: Manifest V3 Chrome Extension using pure HTML/CSS/Vanilla JS, HTML5 `<canvas>` activity bar charts, and a custom `<svg>` 5-axis Pentagon Skill Radar Chart with zero external CDN dependencies.
-- **Backend (`backend/`)**: FastAPI server integrating live keyless public APIs:
-  - **Chess.com Public API**: Career Rapid/Blitz/Bullet stats + latest monthly archive timestamps.
-  - **Lichess.org Public API**: Career profile, playtime, Rapid/Blitz/Bullet/Puzzle ratings + recent 10 NDJSON games.
-  - **OpenDota Public API**: Dota 2 profile, Win/Loss totals, and `recentMatches` KDA & duration timestamps.
-- **Custom DSA Engine (`backend/dsa/`)**: Pure Python implementations with zero built-in shortcuts (`dict` inside `CustomHashMap`, `set` inside `CustomHashSet`, `heapq` inside `MaxHeap`, or `.sort()`/`sorted()` for ranking).
-
----
-
-## CSM228 Syllabus Mapping (`backend/dsa/`)
-
-| Unit | File | Custom Data Structure | Role in NexusTrack |
-| :--- | :--- | :--- | :--- |
-| **Unit I** | `stack.py` | Node-based LIFO `MatchStack` + recursive `sort_stack()` & `delete_middle()` | Stores cross-game recent matches (newest on top) |
-| **Unit II** | `queue_sync.py` | Node-based FIFO `SyncQueue` + `reverse_recursive()` | Schedules & executes live API sync jobs only for non-empty IDs |
-| **Unit III** | `custom_hashmap.py` | `CustomHashMap` (Polynomial Rolling Hash + Separate Chaining + Load-Factor Resize > 0.75) | Maps `Game_Mode` keys to `ModeStats` analytics |
-| **Unit IV** | `bst_and_set.py` | `BadgeBST` + `CustomHashSet` | Evaluates Mastery Score rank tiers & deduplicates Achievement Badges |
-| **Unit V** | `max_heap.py` | 0-indexed array `MaxHeap` (`_heapify_up`, `_heapify_down`, `get_top_k`, `get_kth_largest`) | Ranks anonymous global leaderboard players & computes percentile |
-| **Unit VI** | `skill_graph.py` | Weighted Adjacency List `SkillGraph` (BFS + DFS traversals) | Propagates game/mode mastery into 5 Core Gamer Skills & 3 insights |
+- **Multi-Platform Live Sync:** Connects any combination of **Chess.com**, **Lichess.org**, and **Dota 2 (OpenDota)** accounts (1, 2, or all 3 simultaneously).
+- **Timeframe Activity Analytics:** Aggregates real match timestamps into **Today (24h)**, **Weekly (7d)**, and **Monthly (30d)** activity windows with HTML5 `<canvas>` bar charts and automatic smart-tab selection.
+- **Cross-Game Mode Mastery:** Tracks per-mode ratings, win rates, match volume, playtime, and mastery percentages across Rapid, Blitz, Bullet, Puzzles, and MOBA modes.
+- **5-Axis Skill Pentagon & Insights:** Models cross-game skill transfer into normalized `0–100` scores (`Strategic Foresight`, `Decision Speed`, `Tactical Precision`, `Focus & Endurance`, `Adaptability`) rendered as a pure SVG radar chart alongside personalized insights.
+- **Rank Tiers, Achievements & Global Leaderboard:** Assigns mastery rank tiers (`Bronze Rookie` through `Nexus Legend`), deduplicates achievement badges, and ranks anonymous player aliases globally.
+- **Compact Offline-Resilient Extension UI:** Stays compact (`360px` wide) with cached `chrome.storage.local` views and live backend health checks (`1.5s` timeout).
 
 ---
 
-## Setup & Installation
+## System Architecture
 
-### 1. Start the Backend Server (Windows)
-Double-click `start_server.bat` in the project root. It automatically locates Python, installs dependencies from `backend/requirements.txt` if needed, and starts FastAPI on `http://127.0.0.1:8000`.
+```text
+NexusTrack/
+├── start_server.bat              # Portable Windows launcher for the FastAPI backend
+├── README.md
+├── backend/
+│   ├── main.py                   # FastAPI application & REST endpoints
+│   ├── game_fetcher.py           # Keyless Chess.com, Lichess & OpenDota API clients
+│   ├── leaderboard_db.json       # Pre-seeded anonymous global player standings
+│   ├── requirements.txt
+│   ├── dsa/                      # Custom analytics & ranking engine
+│   └── tests/test_dsa.py         # Pytest suite for core engine structures
+└── extension/
+    ├── manifest.json             # Chrome Manifest V3 configuration
+    ├── popup.html / .css / .js   # Compact extension popup & account manager
+    └── dashboard.html / .css / .js # Full analytics dashboard & charts
+```
 
-Or run manually from `backend/`:
+---
+
+## Core Analytics Engine (`backend/dsa/`)
+
+The backend processes player telemetry using purpose-built data structures:
+
+- **`MatchStack` (`stack.py`):** Node-based LIFO stack storing cross-game match history chronologically (newest match on top) with recursive ordering (`sort_stack`) and `delete_middle` utilities.
+- **`SyncQueue` (`queue_sync.py`):** Node-based FIFO job queue that schedules and sequentially executes live API fetches only for the game IDs supplied by the user.
+- **`CustomHashMap` (`custom_hashmap.py`):** Separate-chaining hash table with polynomial rolling hashing and dynamic prime-capacity resizing (load factor `> 0.75`), mapping `Game_Mode` keys to `ModeStats`.
+- **`BadgeBST` & `CustomHashSet` (`bst_and_set.py`):** Binary Search Tree evaluating current and next Mastery Score rank tiers (`0` to `4000+`), paired with a separate-chaining `CustomHashSet` for duplicate-free achievement badges.
+- **`MaxHeap` (`max_heap.py`):** 0-indexed binary max-heap supporting top-K extraction, k-th largest queries, and global rank/percentile calculation for the anonymous leaderboard.
+- **`SkillGraph` (`skill_graph.py`):** Weighted directed adjacency-list graph propagating active game/mode performance into 5 core gamer skills via BFS/DFS traversals and generating 3 data-backed insights.
+
+---
+
+## REST API Endpoints
+
+| Method | Endpoint | Description |
+| :--- | :--- | :--- |
+| `GET` | `/` | Service metadata (`{"service": "NexusTrack Engine", "status": "online", "docs": "/docs"}`) |
+| `GET` | `/health` | Backend health check and total ranked player count |
+| `POST` | `/api/sync` | Syncs 1–3 live game accounts and returns mastery score, tiers, timeframes, skills, recent matches, and leaderboard |
+| `GET` | `/api/leaderboard` | Returns top-K anonymous leaderboard rankings and optional `alias` standing |
+
+---
+
+## Local Setup
+
+### Windows (One-Click Launcher)
+Double-click `start_server.bat` from the repository root. It detects Python automatically (`%LOCALAPPDATA%\Programs\Python\Python313\python.exe`, `py -3`, or `python`), installs dependencies if missing, and starts Uvicorn on `http://127.0.0.1:8000`.
+
+### Cross-Platform Manual Setup (Windows / macOS / Linux)
 ```bash
-pip install -r requirements.txt
+cd backend
+python -m pip install -r requirements.txt
 uvicorn main:app --host 127.0.0.1 --port 8000 --reload
 ```
 
-Verify the server is running by visiting `http://127.0.0.1:8000/health` (or `http://127.0.0.1:8000/docs` for Swagger API docs).
-
-### 2. Load the Chrome Extension
-1. Open `chrome://extensions/` in Google Chrome (or Edge/Brave).
-2. Enable **Developer mode** (toggle in the top-right corner).
-3. Click **Load unpacked** and select the `NexusTrack/extension/` folder.
-4. Pin **NexusTrack** to your Chrome toolbar for quick access.
+Verify the API at `http://127.0.0.1:8000/health` or inspect interactive docs at `http://127.0.0.1:8000/docs`.
 
 ---
 
-## How to Use It
+## Chrome / Edge Extension Setup (Manifest V3)
 
-1. **Check Server Status**
-   - Click the **NexusTrack** icon in your Chrome toolbar.
-   - The status pill in the top-right shows **Connected** when the local FastAPI backend is running, or **Offline** / **Offline (Cached View)** if the server is stopped.
-2. **Enter Your Anonymous Alias & Game IDs**
-   - Pick any anonymous display alias (e.g., `NightStalker#07`).
-   - Enter **1, 2, or all 3** game accounts (leave any unused field blank):
-     - **Chess.com**: Username (default testable ID: `viditchess`)
-     - **Lichess**: Username (default testable ID: `DrNykterstein`)
-     - **Dota 2 ID**: Numeric 32-bit Steam32 Account ID (default testable ID: `105248644`)
-3. **Sync Mastery**
-   - Click **⚡ Sync Mastery**. NexusTrack fetches your live stats and switches the popup to a compact summary card showing your **Mastery Score**, **Global Rank**, **Rank Tier**, **Top Skill**, and **Today / 7 Days / 30 Days** playtime.
-   - To update accounts later, click **✎ Edit Accounts** in the popup; click **Reset** to clear cached extension storage.
-4. **Explore the Full Analytics Dashboard**
-   - Click **Open Full Dashboard & Global Leaderboard ↗** from the popup to view:
-     - **Gamer Banner & Tier Progress**: Current rank badge, points needed for the next tier, and unlocked achievement badges.
-     - **Activity Overview**: Interactive **Today / Weekly / Monthly** bar charts (automatically opens on a populated timeframe) with matches played, win rate, and time played.
-     - **Cross-Game Mode Mastery**: Individual cards for Rapid, Blitz, Bullet, Puzzles, and Dota 2 MOBA.
-     - **Core Skill Pentagon & Insights**: 5-axis skill radar chart (`Strategic Foresight`, `Decision Speed`, `Tactical Precision`, `Focus & Endurance`, `Adaptability`) with 3 personalized takeaways.
-     - **Recent Match History & Global Anonymous Leaderboard**: Chronological match feed and live global rankings highlighting your anonymous row.
+1. Open `chrome://extensions/` (or `edge://extensions/`).
+2. Enable **Developer mode** in the top-right corner.
+3. Click **Load unpacked** and select the `NexusTrack/extension/` directory.
+4. Pin **NexusTrack** to your browser toolbar.
+
+### Using the Extension
+1. Click the **NexusTrack** toolbar icon and confirm the status badge reads **Connected**.
+2. Enter an anonymous alias (e.g., `NightStalker#07`) and any combination of **Chess.com**, **Lichess**, and **Dota 2** (numeric Steam32 ID) accounts—testable defaults are pre-filled.
+3. Click **Sync Mastery** to fetch live data and view the compact mastery summary. Use **Edit Accounts** to update IDs or **Reset** to clear local storage.
+4. Click **Open Full Dashboard & Global Leaderboard** to inspect interactive activity charts, per-mode mastery cards, the 5-axis Skill Pentagon, match history, and global rankings.
 
 ---
 
-## Running Unit Tests
+## Running Tests
 
-Run the custom DSA unit tests from the `NexusTrack/` root directory:
+Run the unit test suite from the repository root:
+
 ```bash
 pytest backend/tests/test_dsa.py -v
 ```

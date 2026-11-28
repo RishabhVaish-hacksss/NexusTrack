@@ -1,31 +1,6 @@
 """
-Unit V - Priority Queue & 0-Indexed Max-Heap for Global Anonymous Leaderboard.
-
-STRICT RULE COMPLIANCE:
-    Zero usage of `heapq`, `.sort()`, or `sorted()` anywhere in this module.
-    All ranking, top-K extraction, k-th largest queries, and global rank
-    calculations use the custom 0-indexed binary Max-Heap (`_heapify_up` and
-    `_heapify_down`).
-
-Complexity Summary (n = number of players in heap):
-    insert(entry):
-        Time:  Omega(1), Theta(log n) avg, O(log n) worst
-        Space: Omega(1), Theta(1), O(1)
-    extract_max():
-        Time:  Omega(1), Theta(log n), O(log n)
-        Space: Omega(1), Theta(1), O(1)
-    peek_max() / size() / is_empty():
-        Time:  Omega(1), Theta(1), O(1)
-        Space: Omega(1), Theta(1), O(1)
-    _heapify_up(idx) / _heapify_down(idx):
-        Time:  Omega(1), Theta(log n), O(log n)
-        Space: Omega(1), Theta(1), O(1) (iterative loops)
-    get_top_k(k):
-        Time:  Omega(k log n), Theta(n + k log n), O(n + k log n)
-        Space: Omega(n), Theta(n), O(n) (non-destructive heap copy)
-    get_kth_largest(k):
-        Time:  Omega(k log n), Theta(n + k log n), O(n + k log n)
-        Space: Omega(n), Theta(n), O(n)
+0-indexed array Max-Heap (`MaxHeap`) for global anonymous leaderboard ranking,
+top-K queries, k-th largest lookup, and percentile computation.
 """
 
 from typing import Any, Optional
@@ -152,10 +127,7 @@ class MaxHeap:
         return cloned
 
     def get_top_k(self, k: int) -> list[LeaderboardEntry]:
-        """
-        Return the top `k` players in descending order using repeated `extract_max()`
-        on a cloned heap (non-destructive, zero built-in sorting).
-        """
+        """Return the top `k` players in descending order via non-destructive heap extraction."""
         if k <= 0 or self.is_empty():
             return []
         temp_heap = self._clone()

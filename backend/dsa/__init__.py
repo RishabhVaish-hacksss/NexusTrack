@@ -1,8 +1,8 @@
 """
-NexusTrack Pure Python Custom DSA Engine (CSM228 Syllabus).
+NexusTrack Core Data Structures & Analytics Engine.
 
-Exports all custom data structures built from scratch without built-in
-dict/set/heapq/sort shortcuts inside the core algorithms.
+Exports the custom structures used for match history, sync job scheduling,
+mode stats indexing, rank tier lookup, global leaderboard ranking, and skill propagation.
 """
 
 from .stack import MatchStack, StackNode

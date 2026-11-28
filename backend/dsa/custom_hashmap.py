@@ -1,24 +1,6 @@
 """
-Unit III - Custom HashMap / HashTable with Polynomial Rolling Hash & Separate Chaining.
-
-STRICT RULE COMPLIANCE:
-    Zero usage of Python's built-in `dict` inside `CustomHashMap`.
-    Uses an explicit bucket array of linked lists (`HashNode`) and dynamic
-    rehashing whenever load factor (size / capacity) exceeds 0.75.
-
-Complexity Summary (n = stored entries, m = bucket capacity, alpha = n/m):
-    _hash(key) (k = key length):
-        Time:  Omega(k), Theta(k), O(k)
-        Space: Omega(1), Theta(1), O(1)
-    put(key, value):
-        Time:  Omega(1), Theta(1 + alpha) amortized, O(n) worst-case (collision/resize)
-        Space: Omega(1) amortized, O(m_new + n) on resize
-    get(key) / contains(key) / remove(key):
-        Time:  Omega(1), Theta(1 + alpha), O(n) worst-case
-        Space: Omega(1), Theta(1), O(1)
-    items() / keys() / values():
-        Time:  Omega(m + n), Theta(m + n), O(m + n)
-        Space: Omega(n), Theta(n), O(n)
+Separate-chaining HashMap (`CustomHashMap`) using polynomial rolling hashing
+and dynamic prime-capacity rehashing at load factor > 0.75.
 """
 
 from typing import Any, Optional

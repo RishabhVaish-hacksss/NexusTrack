@@ -1,6 +1,7 @@
 # Python caches & virtual environments
 __pycache__/
 *.py[cod]
+*.pyc
 *$py.class
 .pytest_cache/
 venv/
@@ -11,6 +12,7 @@ env/
 .env
 .DS_Store
 Thumbs.db
+all_code*.txt
 
 # IDE settings
 .vscode/

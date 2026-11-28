@@ -23,7 +23,7 @@ from dsa import CustomHashMap, MatchStack, ModeStats, SyncJob, SyncQueue
 
 
 USER_AGENT_HEADERS = {
-    "User-Agent": "NexusTrack/1.0 (Student Project; contact@nexustrack.local)"
+    "User-Agent": "NexusTrack/1.0 (+https://github.com/RishabhVaish-hacksss/NexusTrack)"
 }
 REQUEST_TIMEOUT = 8
 
@@ -592,7 +592,7 @@ def run_sync_pipeline(
     if not synced_games:
         raise GameFetchError(" ".join(warnings) if warnings else "No game profiles could be synced.")
 
-    # Sort cross-game MatchStack chronologically so newest match is at the top (no built-in sort!)
+    # Order cross-game MatchStack chronologically with newest match on top
     match_stack.sort_stack(key_fn=lambda m: m.get("timestamp", 0))
     timeframes = aggregate_timeframes(raw_matches_for_timeframes)
 

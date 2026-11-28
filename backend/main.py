@@ -132,7 +132,7 @@ def _compute_mastery_score(
     if not mode_values:
         return 0.0
 
-    # Gather per-mode scores without built-in sort; compute weighted average + breadth
+    # Compute weighted per-mode scores across active game modes
     total_mode_points = 0.0
     highest_mode_points = 0.0
     for stats in mode_values:
@@ -250,7 +250,7 @@ def sync_player_mastery(payload: SyncRequest) -> dict[str, Any]:
         total_playtime_min += stats.playtime_minutes
         raw_modes.append(stats.to_payload())
 
-    # Group modes neatly by game order without built-in .sort()
+    # Order modes consistently by game platform
     modes_payload: list[dict[str, Any]] = []
     preferred_order = ("Chess.com", "Lichess", "Dota 2")
     for game_name in preferred_order:
@@ -264,22 +264,20 @@ def sync_player_mastery(payload: SyncRequest) -> dict[str, Any]:
     decided = total_wins + total_losses + total_draws
     overall_wr = round((total_wins / decided) * 100.0, 1) if decided > 0 else 0.0
 
-    # Unit VI: SkillGraph (BFS propagation + DFS reachability + 3 insights)
+    # Propagate mode mastery into 5-axis skill scores and insights
     skill_graph = SkillGraph()
     skill_scores_map = skill_graph.bfs_propagate(mode_map)
     skill_axes = skill_graph.to_payload(skill_scores_map)
     insights = skill_graph.generate_insights(skill_scores_map, mode_map)
 
-    # Identify top skill via linear pass
     top_skill = skill_axes[0] if skill_axes else {"skill": "Strategic Foresight", "score": 0}
     for ax in skill_axes:
         if ax["score"] > top_skill["score"]:
             top_skill = ax
 
-    # Compute overall Mastery Score
     mastery_score = _compute_mastery_score(mode_map, skill_scores_map, len(games_connected))
 
-    # Unit IV: BadgeBST + CustomHashSet
+    # Evaluate rank tier progression and unlock achievement badges
     badge_bst = BadgeBST(preload_defaults=True)
     if not badge_bst.is_valid_bst():
         raise HTTPException(status_code=500, detail="Internal rank tree validation failed.")
@@ -293,7 +291,7 @@ def sync_player_mastery(payload: SyncRequest) -> dict[str, Any]:
         unique_games_count=len(games_connected),
     )
 
-    # Unit V: MaxHeap Global Leaderboard upsert & ranking
+    # Upsert player in global leaderboard and extract top standings
     heap, global_rank, percentile, total_players = _upsert_leaderboard_player(
         alias=payload.alias,
         mastery_score=mastery_score,
@@ -306,7 +304,6 @@ def sync_player_mastery(payload: SyncRequest) -> dict[str, Any]:
         for idx, entry in enumerate(heap.get_top_k(25))
     ]
 
-    # Unit I: MatchStack recent matches (most recent on top)
     recent_matches = match_stack.to_list()[:15]
 
     return {
