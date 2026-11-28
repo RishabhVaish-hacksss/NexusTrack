@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusTrack</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="popup-shell">
+    <!-- Compact Header -->
+    <header class="popup-header">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <h1>NexusTrack</h1>
+          <p class="subtitle">Cross-Game Mastery</p>
+        </div>
+      </div>
+      <div id="server-status" class="status-pill status-checking" title="Checking backend server...">
+        <span class="dot"></span>
+        <span id="status-text">Checking...</span>
+      </div>
+    </header>
+
+    <!-- View 1: Account Input Form (hidden when cached sync data exists) -->
+    <section id="form-section" class="card form-card">
+      <div class="view-toolbar">
+        <span class="view-title">Link Game Accounts</span>
+        <div class="toolbar-links">
+          <button id="cancel-edit-btn" class="link-btn hidden" type="button">&larr; Back</button>
+          <button id="reset-btn-form" class="link-btn link-danger" type="button" title="Clear cached profile data">Reset</button>
+        </div>
+      </div>
+
+      <div class="field-group">
+        <label for="alias-input">Anonymous Alias</label>
+        <input id="alias-input" type="text" placeholder="e.g. NightStalker#07" value="NightStalker#07" maxlength="32" />
+      </div>
+
+      <div class="grid-3-inputs">
+        <div class="field-group">
+          <label for="chess-input">Chess.com</label>
+          <input id="chess-input" type="text" placeholder="Optional ID" value="viditchess" />
+        </div>
+        <div class="field-group">
+          <label for="lichess-input">Lichess</label>
+          <input id="lichess-input" type="text" placeholder="Optional ID" value="DrNykterstein" />
+        </div>
+        <div class="field-group">
+          <label for="dota-input">Dota 2 ID</label>
+          <input id="dota-input" type="text" placeholder="Steam32 ID" value="105248644" />
+        </div>
+      </div>
+
+      <button id="sync-btn" class="btn-primary" type="button">
+        <span id="sync-btn-label">&#9889; Sync Mastery</span>
+      </button>
+
+      <div id="offline-banner" class="warning-banner hidden">
+        Backend server offline. Start <code>start_server.bat</code> on 127.0.0.1:8000 to sync live data.
+      </div>
+      <div id="error-banner" class="error-banner hidden"></div>
+      <div id="warning-banner" class="warning-banner hidden"></div>
+    </section>
+
+    <!-- View 2: Compact Mastery Summary (default when synced data is cached) -->
+    <section id="overview-section" class="overview-section hidden">
+      <div class="card compact-mastery-card">
+        <div class="compact-top-row">
+          <div class="compact-identity">
+            <strong id="compact-alias">NightStalker#07</strong>
+            <span id="rank-tier-val" class="tier-badge">Unranked</span>
+          </div>
+          <div class="compact-actions">
+            <button id="edit-accounts-btn" class="chip-btn" type="button" title="Edit linked game usernames or re-sync">&#9998; Edit Accounts</button>
+            <button id="reset-btn-overview" class="link-btn link-danger" type="button" title="Clear cached profile data">Reset</button>
+          </div>
+        </div>
+
+        <div class="kpi-row">
+          <div class="mini-stat-box">
+            <span class="kpi-label">Mastery Score</span>
+            <div class="kpi-main">
+              <strong id="mastery-score-val">0</strong>
+              <span id="global-rank-chip" class="rank-chip">#-</span>
+            </div>
+          </div>
+
+          <div class="mini-stat-box">
+            <span class="kpi-label">Top Skill</span>
+            <div class="kpi-main">
+              <strong id="top-skill-score">0</strong>
+              <span class="unit">/100</span>
+            </div>
+            <span id="top-skill-name" class="skill-name">—</span>
+          </div>
+        </div>
+
+        <div class="timeframe-pills">
+          <div class="pill-card">
+            <span class="pill-label">Today</span>
+            <strong id="tf-today-val">0m</strong>
+            <small id="tf-today-sub">0 matches</small>
+          </div>
+          <div class="pill-card">
+            <span class="pill-label">7 Days</span>
+            <strong id="tf-weekly-val">0m</strong>
+            <small id="tf-weekly-sub">0 matches</small>
+          </div>
+          <div class="pill-card">
+            <span class="pill-label">30 Days</span>
+            <strong id="tf-monthly-val">0m</strong>
+            <small id="tf-monthly-sub">0 matches</small>
+          </div>
+        </div>
+      </div>
+
+      <div id="overview-warning-banner" class="warning-banner hidden"></div>
+
+      <button id="open-dashboard-btn" class="btn-secondary" type="button">
+        Open Full Dashboard &amp; Global Leaderboard &#8599;
+      </button>
+    </section>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>

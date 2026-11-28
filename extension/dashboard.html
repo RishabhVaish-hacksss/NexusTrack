@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NexusTrack — Mastery &amp; Global Analytics</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <div class="app-container">
+    <!-- Top Navigation Bar -->
+    <nav class="topbar">
+      <div class="brand">
+        <div class="brand-mark">N</div>
+        <div>
+          <span class="brand-title">NexusTrack</span>
+          <span class="brand-sub">Cross-Game Mastery Analytics</span>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <div id="server-status" class="status-pill status-checking" title="Checking backend server...">
+          <span class="dot"></span>
+          <span id="status-text">Checking...</span>
+        </div>
+        <span id="last-synced-label" class="muted-label">Ready</span>
+        <button id="refresh-btn" class="btn-outline" type="button">&#8635; Refresh Sync</button>
+      </div>
+    </nav>
+
+    <!-- Empty State (shown if opened before syncing) -->
+    <section id="empty-state" class="card empty-state hidden">
+      <h2>No Profile Synced Yet</h2>
+      <p>Sync your Chess.com, Lichess, or Dota 2 profile from the NexusTrack extension popup, or run a quick sync with sample pro profiles.</p>
+      <button id="quick-demo-btn" class="btn-primary" type="button">&#9889; Sync Sample Pro Profile</button>
+    </section>
+
+    <main id="dashboard-main" class="dashboard-main hidden">
+      <!-- 1. Top Gamer Banner -->
+      <section class="card hero-banner">
+        <div class="hero-left">
+          <div class="alias-row">
+            <h1 id="hero-alias">NightStalker#07</h1>
+            <span id="hero-tier-badge" class="tier-pill">Gold Tactician</span>
+          </div>
+          <p id="hero-games-line" class="hero-sub">Connected: Chess.com, Lichess, Dota 2</p>
+
+          <div class="tier-progress-wrap">
+            <div class="tier-progress-meta">
+              <span id="tier-progress-label">Progress to Diamond Vanguard</span>
+              <strong id="tier-points-left">0 pts needed</strong>
+            </div>
+            <div class="progress-track">
+              <div id="tier-progress-fill" class="progress-fill" style="width: 0%;"></div>
+            </div>
+          </div>
+
+          <div id="achievements-row" class="badges-row"></div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="hero-stat-box">
+            <span class="stat-label">Mastery Score</span>
+            <strong id="hero-score" class="stat-value cyan">0</strong>
+            <small id="hero-career-stats">0 matches • 0% WR</small>
+          </div>
+          <div class="hero-stat-box">
+            <span class="stat-label">Global Rank</span>
+            <strong id="hero-rank" class="stat-value violet">#1</strong>
+            <small id="hero-percentile">Top 100%</small>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Activity Overview (First View) -->
+      <section class="card section-card">
+        <div class="section-header">
+          <div>
+            <h2>Activity Overview</h2>
+            <p class="section-sub">Real match volume &amp; time played across synced titles</p>
+          </div>
+          <div class="segmented-toggle" role="tablist">
+            <button class="toggle-btn active" data-tf="today" type="button">Today</button>
+            <button class="toggle-btn" data-tf="weekly" type="button">Weekly</button>
+            <button class="toggle-btn" data-tf="monthly" type="button">Monthly</button>
+          </div>
+        </div>
+
+        <div class="activity-layout">
+          <div class="activity-kpis">
+            <div class="mini-kpi">
+              <span class="mini-label">Matches Played</span>
+              <strong id="act-matches">0</strong>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-label">Win Rate</span>
+              <strong id="act-wr">0%</strong>
+            </div>
+            <div class="mini-kpi">
+              <span class="mini-label">Time Played</span>
+              <strong id="act-time">0m</strong>
+            </div>
+          </div>
+          <div class="chart-box">
+            <canvas id="activity-canvas" width="720" height="220"></canvas>
+            <p id="activity-note" class="chart-caption"></p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Cross-Game Mode Mastery -->
+      <section class="card section-card">
+        <div class="section-header">
+          <div>
+            <h2>Cross-Game Mode Mastery</h2>
+            <p class="section-sub">Live ratings, career win rates, and mastery progress per mode</p>
+          </div>
+        </div>
+        <div id="modes-grid" class="modes-grid"></div>
+      </section>
+
+      <!-- 4. Skill Graph & Potential Insights -->
+      <section class="two-col-grid">
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2>Core Skill Pentagon</h2>
+              <p class="section-sub">Cross-discipline skill profile normalized 0–100</p>
+            </div>
+          </div>
+          <div class="radar-wrap">
+            <svg id="skill-radar-svg" viewBox="0 0 520 360" class="radar-svg" aria-label="Skill Radar Chart"></svg>
+          </div>
+        </div>
+
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2>Personalized Skill Insights</h2>
+              <p class="section-sub">Key strengths and next growth levers from your live history</p>
+            </div>
+          </div>
+          <div id="insights-list" class="insights-list"></div>
+          <div id="skill-bars-list" class="skill-bars-list"></div>
+        </div>
+      </section>
+
+      <!-- 5. Recent Match History & Global Anonymous Leaderboard -->
+      <section class="two-col-grid bottom-grid">
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2>Recent Match History</h2>
+              <p class="section-sub">Latest cross-game results (most recent first)</p>
+            </div>
+          </div>
+          <div id="matches-feed" class="matches-feed"></div>
+        </div>
+
+        <div class="card section-card">
+          <div class="section-header">
+            <div>
+              <h2>Global Anonymous Leaderboard</h2>
+              <p class="section-sub">Live cross-game rankings across all anonymous aliases</p>
+            </div>
+            <span id="lb-total-pill" class="count-pill">0 Players</span>
+          </div>
+          <div class="table-scroll">
+            <table class="lb-table">
+              <thead>
+                <tr>
+                  <th>Rank</th>
+                  <th>Player</th>
+                  <th>Tier</th>
+                  <th>Games</th>
+                  <th>WR</th>
+                  <th class="right">Score</th>
+                </tr>
+              </thead>
+              <tbody id="leaderboard-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="dashboard.js"></script>
+</body>
+</html>

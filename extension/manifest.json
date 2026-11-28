@@ -1,0 +1,27 @@
+{
+  "manifest_version": 3,
+  "name": "NexusTrack — Cross-Game Mastery & Skill Analytics",
+  "version": "1.0.0",
+  "description": "Track cross-game mastery, skill analytics, activity trends, and global anonymous rankings across Chess.com, Lichess, and Dota 2.",
+  "icons": {
+    "16": "icon16.png",
+    "48": "icon48.png",
+    "128": "icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "NexusTrack",
+    "default_icon": {
+      "16": "icon16.png",
+      "48": "icon48.png",
+      "128": "icon128.png"
+    }
+  },
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ]
+}

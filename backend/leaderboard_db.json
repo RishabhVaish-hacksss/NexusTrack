@@ -1,0 +1,142 @@
+[
+  {
+    "alias": "AetherGrandmaster#01",
+    "mastery_score": 4420.0,
+    "rank_tier": "Nexus Legend",
+    "games_connected": ["Chess.com", "Lichess", "Dota 2"],
+    "win_rate": 61.4
+  },
+  {
+    "alias": "ChronosApex#77",
+    "mastery_score": 4085.0,
+    "rank_tier": "Nexus Legend",
+    "games_connected": ["Chess.com", "Lichess", "Dota 2"],
+    "win_rate": 58.9
+  },
+  {
+    "alias": "ShadowPhantom#402",
+    "mastery_score": 3690.0,
+    "rank_tier": "Ascendant Master",
+    "games_connected": ["Chess.com", "Dota 2"],
+    "win_rate": 56.2
+  },
+  {
+    "alias": "GrandTactician#88",
+    "mastery_score": 3340.0,
+    "rank_tier": "Ascendant Master",
+    "games_connected": ["Chess.com", "Lichess"],
+    "win_rate": 57.5
+  },
+  {
+    "alias": "VoidWalker#904",
+    "mastery_score": 2980.0,
+    "rank_tier": "Ascendant Master",
+    "games_connected": ["Dota 2", "Lichess"],
+    "win_rate": 54.8
+  },
+  {
+    "alias": "ValoKnight#119",
+    "mastery_score": 2650.0,
+    "rank_tier": "Ascendant Master",
+    "games_connected": ["Chess.com", "Lichess", "Dota 2"],
+    "win_rate": 53.7
+  },
+  {
+    "alias": "ObsidianRook#512",
+    "mastery_score": 2410.0,
+    "rank_tier": "Diamond Vanguard",
+    "games_connected": ["Chess.com", "Lichess"],
+    "win_rate": 55.1
+  },
+  {
+    "alias": "CrimsonCarry#209",
+    "mastery_score": 2150.0,
+    "rank_tier": "Diamond Vanguard",
+    "games_connected": ["Dota 2"],
+    "win_rate": 54.3
+  },
+  {
+    "alias": "NeonGambit#63",
+    "mastery_score": 1920.0,
+    "rank_tier": "Diamond Vanguard",
+    "games_connected": ["Chess.com"],
+    "win_rate": 52.8
+  },
+  {
+    "alias": "HyperBullet#741",
+    "mastery_score": 1680.0,
+    "rank_tier": "Diamond Vanguard",
+    "games_connected": ["Lichess", "Chess.com"],
+    "win_rate": 51.9
+  },
+  {
+    "alias": "ArcaneSupport#314",
+    "mastery_score": 1490.0,
+    "rank_tier": "Gold Tactician",
+    "games_connected": ["Dota 2", "Chess.com"],
+    "win_rate": 52.4
+  },
+  {
+    "alias": "QuantumFork#18",
+    "mastery_score": 1310.0,
+    "rank_tier": "Gold Tactician",
+    "games_connected": ["Lichess"],
+    "win_rate": 53.0
+  },
+  {
+    "alias": "StormInvoker#550",
+    "mastery_score": 1140.0,
+    "rank_tier": "Gold Tactician",
+    "games_connected": ["Dota 2"],
+    "win_rate": 51.1
+  },
+  {
+    "alias": "SilentSicilian#92",
+    "mastery_score": 965.0,
+    "rank_tier": "Gold Tactician",
+    "games_connected": ["Chess.com"],
+    "win_rate": 50.6
+  },
+  {
+    "alias": "CobaltStriker#447",
+    "mastery_score": 820.0,
+    "rank_tier": "Silver Striker",
+    "games_connected": ["Chess.com", "Lichess"],
+    "win_rate": 49.8
+  },
+  {
+    "alias": "TempestMid#801",
+    "mastery_score": 690.0,
+    "rank_tier": "Silver Striker",
+    "games_connected": ["Dota 2"],
+    "win_rate": 49.2
+  },
+  {
+    "alias": "BlitzSpecter#27",
+    "mastery_score": 540.0,
+    "rank_tier": "Silver Striker",
+    "games_connected": ["Lichess"],
+    "win_rate": 48.5
+  },
+  {
+    "alias": "EmeraldPawn#615",
+    "mastery_score": 430.0,
+    "rank_tier": "Silver Striker",
+    "games_connected": ["Chess.com"],
+    "win_rate": 47.9
+  },
+  {
+    "alias": "IronCourier#108",
+    "mastery_score": 310.0,
+    "rank_tier": "Bronze Rookie",
+    "games_connected": ["Dota 2"],
+    "win_rate": 46.4
+  },
+  {
+    "alias": "NoviceKnight#009",
+    "mastery_score": 185.0,
+    "rank_tier": "Bronze Rookie",
+    "games_connected": ["Chess.com"],
+    "win_rate": 45.0
+  }
+]

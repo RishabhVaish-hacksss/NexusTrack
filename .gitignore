@@ -1,0 +1,17 @@
+# Python caches & virtual environments
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+venv/
+.venv/
+env/
+
+# Environment & OS files
+.env
+.DS_Store
+Thumbs.db
+
+# IDE settings
+.vscode/
+.idea/
